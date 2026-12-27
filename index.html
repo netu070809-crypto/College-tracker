@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>College application tracker</title>
+<meta name="claude:search" content="A blue-themed college application tracker for fall 2027 applicants. Tick off Common App sections and each school’s essays and tasks, with deadline countdowns.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--card:#fff;--ink:#0d2247;--soft:#526788;--blue:#2b73c9;--line:#d5e9fb;color-scheme:light}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:28px 16px 56px}
+h1{font-size:2rem;letter-spacing:-.02em;margin:0}h2{font-size:1.1rem;margin:30px 0 8px}small{color:var(--soft)}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+details,.score{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:14px 16px}
+.score{border-left:4px solid var(--blue)}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:8px 14px;align-items:center}
+summary .bar{grid-column:1/-1;height:4px}
+.e{width:44px;height:44px;border-radius:8px;background:var(--blue);color:var(--card);display:grid;place-items:center;font-weight:800;overflow:hidden}
+.e img{width:100%;height:100%;object-fit:contain;background:#fff}
+.d{border:1px solid var(--blue);color:var(--blue);border-radius:6px;padding:3px 9px;font-weight:700;font-size:.85rem}
+label{display:flex;gap:10px;padding:5px 0;cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);flex:none;margin-top:2px}
+input:checked+span{color:var(--soft);text-decoration:line-through}
+.logo{display:block;font-size:.85rem;color:var(--blue)}.logo input{max-width:220px}
+textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+a{color:var(--blue)}
+html{scroll-behavior:smooth}
+nav{position:sticky;top:env(safe-area-inset-top);z-index:2;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:18px;justify-content:center;padding:13px}
+nav a{text-decoration:none;font-weight:700}
+header{background:#cfe8ff;color:#0d2247;padding:52px 20px;text-align:center}header h1{font-size:clamp(2rem,7vw,3rem)}
+header .bar{max-width:420px;margin:14px auto;background:#fff}header small{color:#0d2247}
+section{scroll-margin-top:60px}
+svg.art{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 12px}
+.photo{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-top:8px}
+.wave{display:block;width:100%;height:40px}
+#path{display:flex;overflow-x:auto;list-style:none;margin:0;padding:0 0 8px}
+#path li{flex:1 0 86px;text-align:center;border-top:3px solid var(--line);padding-top:12px;position:relative;font-weight:800}
+#path li::before{content:"";position:absolute;top:-9px;left:calc(50% - 8px);width:15px;height:15px;border-radius:50%;background:var(--card);border:4px solid var(--blue)}
+#path small{display:block;font-weight:400}
+h2::before{content:"✦ ";color:var(--blue)}
+.e{border-radius:50%;background:#cfe8ff;color:#0d2247;font-size:.85rem}
+details{border-radius:14px}details[open]{border-color:var(--blue)}
+h2::before{content:none}
+.ic{width:26px;height:26px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-6px;margin-right:8px}
+.icons{display:flex;gap:26px;justify-content:center;margin-bottom:8px}.icons .ic{width:40px;height:40px;margin:0}
+.bob{animation:bob 2.4s ease-in-out infinite}.wig{animation:wig 2s ease-in-out infinite}.fly{animation:fly 3s ease-in-out infinite}.tw{animation:tw 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes wig{50%{transform:rotate(14deg)}}@keyframes fly{50%{transform:translate(6px,-5px)}}@keyframes tw{50%{transform:scale(.65);opacity:.5}}
+input:checked{animation:pop .35s}@keyframes pop{50%{transform:scale(1.4)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+[hidden]{display:none!important}
+.page{animation:in .45s ease both}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+nav a{color:var(--blue);padding-bottom:3px;border-bottom:3px solid transparent}nav a.on{border-color:var(--blue)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{font:700 14px Manrope,sans-serif;border:1px solid var(--blue);background:var(--card);color:var(--blue);border-radius:20px;padding:6px 14px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:12px 0}.grid div{padding:9px 0;border:1px solid var(--line);border-radius:8px}
+.grid .hit{background:#cfe8ff;font-weight:800;animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 4px #cfe8ff}}
+.ev{border-left:4px solid var(--blue);background:var(--card);padding:8px 12px;margin:8px 0;animation:in .4s ease both}
+svg.art{max-width:800px;filter:drop-shadow(0 14px 26px #2b73c940)}
+header{background:linear-gradient(#cfe8ff,#eef7ff);padding-top:28px}
+.drift{animation:drift 9s ease-in-out infinite alternate}.slow{animation-duration:14s}@keyframes drift{to{transform:translateX(45px)}}
+.flag{transform-origin:401px 7px;animation:flag 1.6s ease-in-out infinite}@keyframes flag{50%{transform:scaleX(.75)}}
+#ring{width:112px;height:112px;border-radius:50%;margin:14px auto 6px;display:grid;place-items:center;background:#fff;box-shadow:0 8px 22px #2b73c933}
+#ring b{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.4rem}
+details,.score,.ev{box-shadow:0 6px 18px #2b73c91a}details{transition:transform .2s,box-shadow .2s}details:hover{transform:translateY(-2px);box-shadow:0 12px 26px #2b73c933}
+.e{background:linear-gradient(145deg,#e8f4ff,#a9d2ff);box-shadow:inset 0 0 0 2px #fff,0 3px 8px #2b73c940}
+.bar i{background:linear-gradient(90deg,#69b4f5,#2b73c9)}
+h2,#calbox{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+section h2{margin-top:30px}
+</style></head><body><nav><a href="#tests">Scores</a><a href="#app">Common App</a><a href="#list">Schools</a><a href="#cal">Calendar</a></nav><header><div class="icons"><svg class="ic bob" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5M22 9v7"/></svg><svg class="ic wig" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg><svg class="ic fly" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-7 18-3-8zM11 13l10-10"/></svg><svg class="ic tw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></div><svg class="art" viewBox="0 0 800 260" role="img" aria-label="Illustration of a campus"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9fd0ff"/><stop offset="1" stop-color="#eaf6ff"/></linearGradient><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcecfb"/></linearGradient><linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5b9ee6"/><stop offset="1" stop-color="#1f5fae"/></linearGradient><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7dcc9"/><stop offset="1" stop-color="#4f9f8d"/></linearGradient></defs><rect width="800" height="260" rx="22" fill="url(#sky)"/><circle cx="690" cy="55" r="42" fill="#fff" opacity=".45"/><circle cx="690" cy="55" r="26" fill="#fff"/><g transform="translate(60 30)"><path class="drift" fill="#fff" opacity=".9" d="M0 30a18 18 0 0 1 20-18a26 26 0 0 1 48 0a18 18 0 0 1 18 18z"/></g><g transform="translate(520 42)"><path class="drift slow" fill="#fff" opacity=".9" d="M0 30a18 18 0 0 1 20-18a26 26 0 0 1 48 0a18 18 0 0 1 18 18z"/></g><path d="M0 200Q190 120 400 190T800 165V260H0z" fill="#bcdcf7"/><g fill="url(#wall)"><rect x="95" y="125" width="150" height="90"/><rect x="550" y="125" width="150" height="90"/><rect x="310" y="140" width="180" height="75"/><rect x="368" y="62" width="64" height="80"/></g><g fill="url(#roof)"><path d="M82 126l20-30h136l20 30zM537 126l20-30h136l20 30zM298 148l102-42 102 42zM360 64l40-46 40 46z"/><path d="M112 160v-14a7 7 0 0 1 14 0v14z"/><path d="M112 194v-14a7 7 0 0 1 14 0v14z"/><path d="M145 160v-14a7 7 0 0 1 14 0v14z"/><path d="M145 194v-14a7 7 0 0 1 14 0v14z"/><path d="M178 160v-14a7 7 0 0 1 14 0v14z"/><path d="M178 194v-14a7 7 0 0 1 14 0v14z"/><path d="M211 160v-14a7 7 0 0 1 14 0v14z"/><path d="M211 194v-14a7 7 0 0 1 14 0v14z"/><path d="M567 160v-14a7 7 0 0 1 14 0v14z"/><path d="M567 194v-14a7 7 0 0 1 14 0v14z"/><path d="M600 160v-14a7 7 0 0 1 14 0v14z"/><path d="M600 194v-14a7 7 0 0 1 14 0v14z"/><path d="M633 160v-14a7 7 0 0 1 14 0v14z"/><path d="M633 194v-14a7 7 0 0 1 14 0v14z"/><path d="M666 160v-14a7 7 0 0 1 14 0v14z"/><path d="M666 194v-14a7 7 0 0 1 14 0v14z"/><path d="M386 215v-28a14 14 0 0 1 28 0v28z"/></g><g fill="#b9d6f3"><rect x="322" y="150" width="10" height="56" rx="3"/><rect x="348" y="150" width="10" height="56" rx="3"/><rect x="374" y="150" width="10" height="56" rx="3"/><rect x="400" y="150" width="10" height="56" rx="3"/><rect x="426" y="150" width="10" height="56" rx="3"/><rect x="452" y="150" width="10" height="56" rx="3"/><rect x="478" y="150" width="10" height="56" rx="3"/></g><circle cx="400" cy="86" r="17" fill="#fff" stroke="#1f5fae" stroke-width="4"/><path d="M400 76v10l8 5" fill="none" stroke="#0d2247" stroke-width="3" stroke-linecap="round"/><path d="M400 18V2" stroke="#1f5fae" stroke-width="3"/><path class="flag" d="M401 2q12-4 24 2v10q-12-6-24-2z" fill="#2b73c9"/><path d="M0 222Q220 195 420 218T800 212V260H0z" fill="#8ec9b8"/><path d="M386 214h28l60 46H326z" fill="#eaf6ff"/><g transform="translate(48 185) scale(1.2)"><rect x="-3" y="10" width="6" height="30" fill="#5b7ba8"/><circle r="24" fill="url(#leaf)"/><circle cx="-14" cy="12" r="15" fill="url(#leaf)"/><circle cx="15" cy="10" r="17" fill="url(#leaf)"/></g><g transform="translate(275 192) scale(0.85)"><rect x="-3" y="10" width="6" height="30" fill="#5b7ba8"/><circle r="24" fill="url(#leaf)"/><circle cx="-14" cy="12" r="15" fill="url(#leaf)"/><circle cx="15" cy="10" r="17" fill="url(#leaf)"/></g><g transform="translate(524 194) scale(0.8)"><rect x="-3" y="10" width="6" height="30" fill="#5b7ba8"/><circle r="24" fill="url(#leaf)"/><circle cx="-14" cy="12" r="15" fill="url(#leaf)"/><circle cx="15" cy="10" r="17" fill="url(#leaf)"/></g><g transform="translate(752 180) scale(1.3)"><rect x="-3" y="10" width="6" height="30" fill="#5b7ba8"/><circle r="24" fill="url(#leaf)"/><circle cx="-14" cy="12" r="15" fill="url(#leaf)"/><circle cx="15" cy="10" r="17" fill="url(#leaf)"/></g></svg><h1>College application tracker</h1><div id="ring"><b></b></div><p>15 schools, fall 2027. Overall progress: <b id="pct"></b></p><div class="bar"><i id="all"></i></div></header><svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v12C900 48 750-6 500 20S150 36 0 16z" fill="#cfe8ff"/></svg><main><h2><svg class="ic tw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>Deadline path</h2><ol id="path"></ol>
+<p><small>Dates checked 26 Dec 2026, several from third-party guides. Confirm each one in Common App and on the school’s site. Early rounds in November have passed, so these are Regular Decision dates.</small></p>
+<h2 id="tests"><svg class="ic fly" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-7 18-3-8zM11 13l10-10"/></svg>SAT and AP scores</h2><div class="score"><b>Official SAT needed: Georgetown, Bocconi (7206) and ESADE (7073)</b> (College Board code 5244). 
+<p><b>AP scores:</b> self-report them in Common App. Send official AP reports through College Board when you enroll, for credit. Georgetown also recommends sending them with your application.</p><p><b>SAT, self-report for now:</b> the others, including UNC. Send official scores if you enroll. At test-optional schools, this applies only if you choose to submit.</p></div>
+<h2 id="app"><svg class="ic wig" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>Common App, fill in once</h2><div id="common"></div>
+<h2 id="list"><svg class="ic bob" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5M22 9v7"/></svg>My schools, soonest first</h2><div id="schools"></div>
+<section id="calbox" hidden></section></main><script>
+const common=[["👤 Profile and family",["Personal info, address and contact","Demographics and citizenship","Languages","Fee waiver (if eligible)","Household, parents and siblings"]],
+["📚 Education",["Current school and counselor","Other schools and college courses","Grades, class rank and GPA","Senior year courses","Honors (up to 5)","Future plans"]],
+["📝 Testing and activities",["SAT scores entered","AP scores entered","English test (if needed)","Activities list (up to 10)"]],
+["✍️ Writing",["Personal essay (650 words max)","Additional information","Challenges and circumstances","Discipline questions"]],
+["💌 Recommenders and records",["FERPA waiver signed","Counselor invited","Teacher 1 invited","Teacher 2 invited","Transcript and school report sent","Midyear report requested","FAFSA (if eligible)","CSS Profile (if needed)"]]];
+// [emoji,name,date,testing,essays,note,link]
+const S=[
+["G","Georgetown","2027-01-01","SAT/ACT required",["Most involved activity (250)","Differing viewpoint (250)","Personal or creative essay (650)","Essay for your undergrad school (500)"],"Submit both the Georgetown section and the Writing Supplement.",""],
+["NYU","NYU","2027-01-01","Test optional",["Bridge builder, optional (250)"],"Applying Early Decision II (binding), due Jan 1. Sign the ED agreement, and have your parent and counselor sign too.",""],
+["E","Emory","2027-01-01","Test optional",["Academic interests (200)","Getting to know you, pick 1 (150)"],"2 teacher recs. ED II also Jan 1. Aid forms around Feb 10.","https://apply.emory.edu/apply/first-year"],
+["D","Dartmouth","2027-01-01","SAT/ACT required",["Why Dartmouth (100)","Pick 1 of 2 (250)","Pick 1 of 6 (250)"],"One official page shows Jan 2. Submit by Jan 1.","https://admissions.dartmouth.edu/glossary-term/writing-supplement"],
+["B","Barnard","2027-01-01","Test optional",["Bold question (50)","A woman who differs from you (200–250)"],"$75 fee. Check the aid deadline (likely mid-January).","https://barnard.edu/admissions/the-application-process"],
+["JHU","Johns Hopkins","2027-01-02","SAT/ACT required",["Engaging across differences (350)"],"$70 fee. 2 teacher recs. ED II also Jan 2.","https://apply.jhu.edu/apply/process/"],
+["C","Cornell","2027-01-02","SAT/ACT required",["Your college’s prompts (1 to 6 essays)"],"Other materials due Jan 19. Aid: Jan 2 international, Feb 15 domestic.","https://admissions.cornell.edu/node/6959"],
+["NU","Northwestern","2027-01-04","Test optional",["Required essay (300)","Optional essay 1 (200)","Optional essay 2 (200)"],"Personal essay is reported optional this year. Confirm.","https://admissions.northwestern.edu/faqs/writing-supplements/"],
+["DU","Duke","2027-01-04","Test optional",["Why Duke (250)","Communities (250)","Optional prompt (250)"],"$85 fee. 1 counselor and 2 teacher recs. Optional video.","https://admissions.duke.edu/apply/"],
+["CMU","Carnegie Mellon","2027-01-04","Testing varies by program",["Why your area of study (300)","Successful college experience (300)","Third short answer (300)"],"Drama and Music closed Dec 1. Aid preferred by Feb 15.","https://www.cmu.edu/admission/admission/application-plans-deadlines"],
+["CMC","Claremont McKenna","2027-01-10","Test optional",["Why CMC (250)","A changed belief (250)"],"$70 fee. ED II also Jan 10. CSS and FAFSA Jan 17.","https://claremontmckenna.edu/admission/first-year-application-instructions"],
+["IU","IU Kelley","2027-02-01","Test optional",["Common App personal essay (no extra IU essay)"],"$65 fee. Choose a Kelley major. The Kelley Prospect Inventory in the IU portal is due Feb 15.","https://kelley.iu.edu/undergraduate/admissions/first-year-students/index.html"],
+["UNC","UNC Chapel Hill","2027-01-15","Test optional at 2.8+ weighted GPA",["Common App personal essay (no UNC short answers)"],"Scores: self-report. Official only if you enroll. Other materials due Feb 21.","https://admissions.unc.edu/apply/types-of-applications/first-year/"],
+["BOC","Bocconi","2027-01-26","SAT, ACT or Bocconi test",["Online application (Apply2B portal)"],"Winter session closes 3pm Italian time. If using SAT: official report needed. Set Bocconi (7206) as recipient by the deadline and upload your score report with proof.",""],
+["ESA","ESADE","2027-06-30","Esade test, SAT or ACT",["Common App questions for Esade"],"Rolling until June 2027 while places last, so apply early. If using SAT: send it officially, code 7073. Apply through Common App (or Esade's own form).",""]
+].sort((a,b)=>a[2].localeCompare(b[2]));
+let st={};try{st=JSON.parse(localStorage.getItem("apps"))||{}}catch(e){}
+const mv=(a,b)=>{if(st[a]&&st[b]===undefined)st[b]=st[a]};
+mv("c|SAT / ACT scores entered","c|SAT scores entered");mv("c|AP / IB scores","c|AP scores entered");
+["Georgetown","NYU","Emory","Dartmouth","Barnard","Johns Hopkins","Cornell","Northwestern","Duke","Carnegie Mellon","Claremont McKenna","IU Kelley"].forEach(n=>{mv(n+"|Test scores sent or self-reported",n+"|"+(n=="Georgetown"?"Official SAT report ordered from College Board":"SAT self-reported"));mv(n+"|Decided whether to send scores",n+"|Decided whether to submit SAT")});
+mv("gtsend","Georgetown|Official SAT report ordered from College Board");
+const save=()=>{try{localStorage.setItem("apps",JSON.stringify(st))}catch(e){}};
+const box=(k,t)=>`<label><input type="checkbox" data-k="${k}" ${st[k]?"checked":""}><span>${t}</span></label>`;
+const head=(e,t,sub,tag)=>`<summary><span class="e" data-n="${t}">${e}</span><span><b>${t}</b><br><small>${sub}</small></span><span>${tag}</span><span class="bar"><i></i></span></summary>`;
+document.getElementById("common").innerHTML=common.map(([t,l])=>{const[,...n]=t.split(" ");return`<details>${head(n[0][0].toUpperCase(),n.join(" "),l.length+" items",'<small class="n"></small>')}${l.map(x=>box("c|"+x,x)).join("")}</details>`}).join("");
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+document.getElementById("schools").innerHTML=S.map(([e,n,d,test,es,note,url])=>{
+const due=new Date(d+"T00:00"),left=Math.round((due-today)/864e5),when=due.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const tasks=["Added to My Colleges","School questions answered",...es,n=="Georgetown"?"Official SAT report ordered from College Board":test.includes("required")?"SAT self-reported":"Decided whether to submit SAT","AP scores self-reported",...(n=="IU Kelley"?["Kelley Prospect Inventory done"]:["Recommenders assigned"]),"Fee paid or waived","Application submitted",...(n=="IU Kelley"?[]:["Writing supplement submitted"]),"Portal set up and checklist checked"];
+if(n=="Bocconi")tasks.splice(0,tasks.length,"Portal account created",...es,"Transcripts uploaded","English proof (if required)","Official SAT sent to Bocconi (7206), or Bocconi test taken","Fee paid","Application submitted");
+if(n=="ESADE"){const i=tasks.indexOf("Decided whether to submit SAT");tasks[i]="Official SAT sent to Esade (7073), or Esade test taken";tasks.splice(tasks.indexOf("AP scores self-reported"),1);tasks.splice(tasks.indexOf("Writing supplement submitted"),1)}
+const sub=n=="Georgetown"?["Official SAT report ordered from College Board","Send AP reports through College Board"]:[];
+for(const x of sub){const i=tasks.indexOf(x);if(i>-1)tasks.splice(i,1)}
+const extra=sub.length?"<h4>Score reports</h4>"+sub.map(x=>box(n+"|"+x,x)).join(""):"";
+return`<details>${head(e,n,`${n=="ESADE"?"Rolling to June":"Due "+when}, ${test.toLowerCase()} · <span class="n"></span>`,`<span class="d">${n=="ESADE"?"rolling":left<0?"past date":left==0?"today!":left+" days"}</span>`)}<p>${note} ${url?`<a href="${url}" target="_blank" rel="noopener">School page</a>`:""}</p>${tasks.map(x=>box(n+"|"+x,x)).join("")}${extra}<textarea rows="2" data-k="${n}|note" aria-label="Notes for ${n}" placeholder="Notes, portal username, ideas (no passwords)">${String(st[n+"|note"]||"").replace(/</g,"&lt;")}</textarea></details>`}).join("");
+const groups={};S.forEach(x=>(groups[x[2]]=groups[x[2]]||[]).push(x[0]));
+document.getElementById("path").innerHTML=Object.entries(groups).map(([d,m])=>`<li>${d=="2027-06-30"?"Rolling":new Date(d+"T00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})}<small>${m.join("<br>")}</small></li>`).join("");
+const ev=S.filter(x=>x[1]!="ESADE").map(x=>[x[2],x[1]+" application due"+(x[1]=="Bocconi"?" (3pm Italian time)":"")]).concat([["2027-01-19","Bocconi test: last day to book"],["2027-01-21","Bocconi test: last sitting"],["2027-02-15","IU Kelley Prospect Inventory due"],["2027-02-21","UNC other materials due"],["2027-06-30","ESADE rolling window closes, apply much earlier"]]).sort();
+const months=["2027-01","2027-02","2027-06"],box2=document.getElementById("calbox");
+function cal(m){const[y,mo]=m.split("-").map(Number),first=new Date(y,mo-1,1).getDay(),n=new Date(y,mo,0).getDate(),mine=ev.filter(e=>e[0].startsWith(m)),name=k=>new Date(k+"-01T00:00").toLocaleDateString("en-US",{month:"long",year:"numeric"});
+let g="SMTWTFS".split("").map(d=>"<b>"+d+"</b>").join("")+"<span></span>".repeat(first);
+for(let d=1;d<=n;d++)g+=`<div class="${mine.some(e=>+e[0].slice(8)==d)?"hit":""}">${d}</div>`;
+box2.innerHTML=`<h2><svg class="ic bob" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg>Deadline calendar</h2><div class="tabs">${months.map(k=>`<button data-m="${k}" aria-pressed="${k==m}">${name(k)}</button>`).join("")}</div><div class="grid">${g}</div>${mine.map(e=>`<div class="ev"><b>${new Date(e[0]+"T00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})}</b> · ${e[1]}</div>`).join("")}`}
+box2.addEventListener("click",e=>{const m=e.target.dataset.m;if(m)cal(m)});cal("2027-01");
+box2.hidden=false;
+document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=document.getElementById(a.hash=="#cal"?"calbox":a.hash.slice(1));t.scrollIntoView({behavior:"smooth"})}));
+function ring(a,b){const r=document.getElementById("ring"),v=Math.round(100*a/b)||0;r.style.background=`conic-gradient(#2b73c9 ${v}%,#b9dbfb 0)`;r.innerHTML=`<b>${v}%</b>`}
+function paint(){let a=0,b=0;document.querySelectorAll("details").forEach(d=>{const c=[...d.querySelectorAll("[type=checkbox]")],k=c.filter(x=>x.checked).length;a+=k;b+=c.length;d.querySelector(".bar i").style.width=100*k/c.length+"%";d.querySelector(".n").textContent=`${Math.round(100*k/c.length)}% done (${k}/${c.length})`});
+ring(a,b);document.getElementById("all").style.width=100*a/b+"%";document.getElementById("pct").textContent=`${Math.round(100*a/b)}% done`}
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.type=="checkbox"?e.target.checked:e.target.value;save();paint()});
+paint();
+</script></body></html>
